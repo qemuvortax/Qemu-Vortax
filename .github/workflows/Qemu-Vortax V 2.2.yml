@@ -5,8 +5,8 @@ on:
     inputs:
       system_choice:
         description: 'Choose a ready system (bazite, bliss, centos_qcow2, cutefish, debian_qcow2, deepin, garuda_mokka, kali, manjaro, mint, pear, pop_os, ubuntu, win11, win10, win8.1, win7, Vista, XP)'
-        required: false
-        default: ''
+        required: true
+        default: 'bliss'
       boot_mode:
         description: 'Choose boot type: iso or qcow2'
         required: true
@@ -18,7 +18,7 @@ on:
       vm_name:
         description: 'Name of the system/disk'
         required: true
-        default: 'Qemu'
+        default: 'BlissOS'
       runtime:
         description: 'Runtime duration in minutes (default 350)'
         required: false
@@ -30,7 +30,7 @@ on:
       connection_program:
         description: 'Select program (RDP, VNC, NoMachine)'
         required: true
-        default: 'VNC'
+        default: 'RDP'
       bios_mode:
         description: 'Choose firmware mode: UEFI or BIOS (default UEFI)'
         required: true
@@ -219,7 +219,7 @@ jobs:
           ISO_URLS["zorin"]="https://fosszone.csd.auth.gr/zorinos/18/Zorin-OS-18-Core-64-bit.iso"
           
           declare -A QCOW2_URLS
-          QCOW2_URLS["bliss"]="https://www.mediafire.com/file/2zuxhk4dtqa735l/bliss.7z/"
+          QCOW2_URLS["bliss"]="https://www.mediafire.com/file/oafcbqki4f04pka/bliss.7z/file"
           QCOW2_URLS["cutefish"]="https://www.mediafire.com/file/cskqtp25wya8p4e/cutefish.7z"
           QCOW2_URLS["debian"]="https://www.mediafire.com/file/4x02re7l2ge3a6h/debian.7z"
           QCOW2_URLS["deepin"]="https://www.mediafire.com/file/ozwa2vyxt4hz6wu/dipeen.7z/"
@@ -498,13 +498,7 @@ jobs:
                 -name "$VM" &
             fi
           fi
-          VNC_PASS="${{ github.event.inputs.vnc_password }}"
-          while ! nc -z localhost 4444; do
-            sleep 1
-          done
-          echo "change vnc password $VNC_PASS" | nc -q 1 localhost 4444
-          echo "VNC password applied successfully!"
-
+        
       - name: Create desktop VNC launcher
         run: |
           DESKTOP_PATH="/home/${USERNAME}/Desktop"
